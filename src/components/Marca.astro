@@ -1,0 +1,10 @@
+---
+import Emblema from "./Emblema.astro";
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a class="marca" href={siteTitleHref}>
+  <Emblema />
+  <span>{siteTitle}</span>
+</a>

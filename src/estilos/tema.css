@@ -1,0 +1,601 @@
+/* Identidade do portfólio sobre o Starlight, em uma paleta só: azul do mar, com
+   um único destaque quente. O céu é o cabeçalho; o texto fica no mar (tema
+   escuro) ou no papel (tema claro). */
+
+/* Todos os tamanhos partem daqui: 112% do padrão do navegador, como no
+   portfólio. */
+html {
+  font-size: 112%;
+}
+
+:root {
+  --mar: #133449;
+  --fundo: #0c2536;
+  --destaque: #f2c98a;
+  --ceu1: #1b4359;
+  --ceu2: #235067;
+  --ceu3: #2c5e76;
+  --morro: #1f4a60;
+  --casa: #0c2536;
+  --janela: #f2c98a;
+  --nome: #fff4dc;
+}
+:root[data-theme="light"] {
+  --destaque: #1f5a78;
+  --ceu1: #e3ebec;
+  --ceu2: #d3e0e4;
+  --ceu3: #c2d4db;
+  --morro: #a9c2cc;
+  --casa: #4c7186;
+  --janela: #fdf1d6;
+  --nome: #0c2536;
+}
+
+:root {
+  --claro: #fff4dc;
+  --papel: #fffaf0;
+  --friso: 2.25rem;
+  --linha: 3.5rem;
+
+  --sl-font: "Zen Kaku Gothic New";
+  --sl-font-mono: "M PLUS 1 Code";
+  --titulo: "Dela Gothic One", var(--sl-font), system-ui, sans-serif;
+  --sl-nav-height: calc(var(--linha) + var(--friso));
+  --sl-content-width: 60rem;
+  --sl-sidebar-width: 14.5rem;
+  --sl-line-height: 1.6;
+
+  /* Escala: tabela um passo abaixo do texto; títulos bem separados entre si. */
+  --sl-text-2xs: 0.8125rem;
+  --sl-text-xs: 0.875rem;
+  --sl-text-sm: 0.9375rem;
+  --sl-text-code: 0.94em;
+  --sl-text-h1: 2rem;
+  --sl-text-h2: 1.35rem;
+  --sl-text-h3: 1.1rem;
+
+  /* Tema escuro: tudo sai do mar da paleta. */
+  --sl-color-white: var(--claro);
+  --sl-color-gray-1: color-mix(in oklab, var(--claro) 94%, var(--fundo));
+  --sl-color-gray-2: color-mix(in oklab, var(--claro) 86%, var(--fundo));
+  --sl-color-gray-3: color-mix(in oklab, var(--claro) 68%, var(--fundo));
+  --sl-color-gray-4: color-mix(in oklab, var(--claro) 45%, var(--fundo));
+  --sl-color-gray-5: color-mix(in oklab, var(--claro) 20%, var(--fundo));
+  --sl-color-gray-6: var(--mar);
+  --sl-color-black: var(--fundo);
+  --sl-color-accent-low: var(--mar);
+  --sl-color-accent: var(--destaque);
+  --sl-color-accent-high: var(--destaque);
+  --sl-color-text-invert: #1a1433;
+  --sl-color-bg-sidebar: color-mix(in oklab, var(--mar) 55%, var(--fundo));
+  --sl-color-bg-inline-code: var(--mar);
+  --sl-color-hairline-shade: transparent;
+}
+:root[data-theme="light"] {
+  --sl-color-white: var(--fundo);
+  --sl-color-gray-1: color-mix(in oklab, var(--fundo) 94%, var(--papel));
+  --sl-color-gray-2: color-mix(in oklab, var(--fundo) 88%, var(--papel));
+  --sl-color-gray-3: color-mix(in oklab, var(--fundo) 74%, var(--papel));
+  --sl-color-gray-4: color-mix(in oklab, var(--fundo) 50%, var(--papel));
+  --sl-color-gray-5: color-mix(in oklab, var(--fundo) 20%, var(--papel));
+  --sl-color-gray-6: color-mix(in oklab, var(--fundo) 8%, var(--papel));
+  --sl-color-gray-7: color-mix(in oklab, var(--fundo) 4%, var(--papel));
+  --sl-color-black: var(--papel);
+  --sl-color-accent-low: color-mix(in oklab, var(--destaque) 14%, var(--papel));
+  --sl-color-accent: var(--destaque);
+  --sl-color-accent-high: var(--destaque);
+  --sl-color-text-invert: var(--papel);
+  --sl-color-bg-sidebar: var(--sl-color-gray-7);
+  --sl-color-bg-inline-code: var(--sl-color-gray-6);
+}
+
+h1,
+.sl-markdown-content :is(h2, h3),
+.indice h2 {
+  font-family: var(--titulo);
+  font-weight: 400;
+}
+
+/* Cabeçalho: céu em faixas, cidade embaixo e a linha do horizonte. */
+header.header {
+  padding-block: 0;
+  border-bottom: 2px solid var(--destaque);
+  background: linear-gradient(
+    var(--ceu1) 48%,
+    var(--ceu2) 48% 76%,
+    var(--ceu3) 76%
+  );
+}
+:root[data-theme="light"] header.header {
+  border-color: var(--casa);
+}
+.cabecalho > .header {
+  height: var(--linha);
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--nome);
+  font: 400 1.15rem/1 var(--titulo);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.marca .emblema {
+  width: 2rem;
+  flex: none;
+}
+.marca :is(.e-fruta, .e-folha) {
+  fill: var(--nome);
+}
+.marca .e-antena {
+  stroke: var(--nome);
+}
+.marca .e-mar {
+  fill: var(--ceu2);
+}
+.marca .e-folha {
+  stroke: var(--ceu1);
+}
+.cabecalho :is(.social-icons a, starlight-theme-select label) {
+  color: var(--nome);
+}
+.cabecalho starlight-theme-select option {
+  color: initial;
+}
+.cabecalho .social-icons::after {
+  border-color: var(--nome);
+}
+.cabecalho :focus-visible {
+  outline-color: var(--nome);
+}
+header button[data-open-modal] {
+  border-color: transparent;
+  border-radius: 2rem;
+  background: var(--sl-color-black);
+  color: var(--sl-color-gray-1);
+}
+header button[data-open-modal]:hover {
+  border-color: var(--destaque);
+  color: var(--sl-color-white);
+}
+header button[data-open-modal] > kbd {
+  background: var(--sl-color-gray-6);
+}
+
+.friso {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--friso);
+  pointer-events: none;
+}
+.friso > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.f-morro {
+  fill: var(--morro);
+}
+.f-predios {
+  fill: var(--casa);
+}
+.f-janelas {
+  fill: var(--janela);
+}
+@media (width < 50rem) {
+  header button[data-open-modal] {
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    font-size: 1rem;
+  }
+}
+
+/* Menu do celular: na linha de cima, não sobre a cidade. */
+.sl-menu-button {
+  top: calc((var(--linha) - var(--sl-menu-button-size)) / 2);
+}
+
+/* Tabelas: colunas com a mesma proporção em todas, para alinhar a página. */
+.sl-markdown-content table:not(:where(.not-content *)) {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  font-size: var(--sl-text-sm);
+  line-height: 1.55;
+}
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  padding: 0.6rem 1.25rem 0.6rem 0;
+}
+.sl-markdown-content th:not(:where(.not-content *)) {
+  border-bottom: 2px solid var(--sl-color-accent);
+}
+.sl-markdown-content th:first-child {
+  width: 30%;
+}
+.sl-markdown-content tr:has(:nth-child(4)) th:first-child {
+  width: 25%;
+}
+.sl-markdown-content td:first-child {
+  color: var(--sl-color-white);
+  font-weight: 700;
+}
+.sl-markdown-content td:first-child code {
+  display: inline-block;
+  max-width: 100%;
+  font-weight: 400;
+}
+.sl-markdown-content td:empty::after {
+  content: "–";
+  color: var(--sl-color-gray-4);
+}
+.sl-markdown-content :not(pre) > code {
+  border-radius: 0.3rem;
+  box-decoration-break: clone;
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content .curto {
+  white-space: nowrap;
+}
+/* No celular a tabela rola para o lado em vez de espremer as colunas. */
+@media (max-width: 40rem) {
+  .sl-markdown-content table:not(:where(.not-content *)) {
+    display: block;
+    overflow-x: auto;
+  }
+  .sl-markdown-content :is(th, td) {
+    min-width: 12rem;
+  }
+}
+
+/* Âncora dos títulos: discreta até o foco ou o mouse. */
+.sl-anchor-link:not(:hover, :focus-visible) {
+  color: var(--sl-color-gray-5);
+}
+
+/* Coluna do sumário mais estreita: sobra para o código. */
+@media (min-width: 72rem) {
+  .right-sidebar-container {
+    width: 13.5rem;
+  }
+  :root[data-has-toc] .main-pane {
+    width: calc(100% - 13.5rem);
+  }
+  .right-sidebar {
+    width: 13.5rem;
+  }
+}
+
+/* Código com a ficha: custo, quando e cuidado. */
+.codigo {
+  position: relative;
+  margin-block: 1.5rem 2rem;
+}
+.codigo h3 {
+  padding: 0.7rem 1rem 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-bottom: 0;
+  background: var(--sl-color-bg-sidebar);
+  color: var(--sl-color-white);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.codigo dl {
+  margin: 0;
+  padding: 0.35rem 1rem 0.7rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-block: 0;
+  background: var(--sl-color-bg-sidebar);
+  font-size: var(--sl-text-sm);
+  line-height: 1.5;
+}
+.codigo dl > div {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+}
+.codigo dt {
+  color: var(--sl-color-gray-3);
+}
+.codigo dd {
+  margin: 0;
+}
+.codigo .custo {
+  color: var(--sl-color-white);
+}
+.codigo a {
+  color: var(--sl-color-text-accent);
+}
+.codigo .fonte {
+  display: block;
+  width: fit-content;
+  margin: 0.35rem 0 0 auto;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-2xs);
+}
+.codigo summary {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Passo a passo. O estado também muda o traço, não só a cor. */
+.visual {
+  display: block;
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-bg-sidebar);
+}
+.visual .quadros {
+  display: grid;
+}
+.visual figure {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  visibility: hidden;
+}
+.visual figure.atual {
+  visibility: visible;
+}
+.visual .desenho {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 1.25rem 1rem 0.5rem;
+  overflow-x: auto;
+}
+.visual svg {
+  flex: 0 1 auto;
+  height: auto;
+  margin-inline: auto;
+}
+.visual figcaption {
+  min-height: 4.6em;
+  padding: 0.5rem 1rem;
+  color: var(--sl-color-gray-1);
+  font-size: var(--sl-text-sm);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+.visual .controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.6rem;
+  border-top: 1px solid var(--sl-color-gray-5);
+  font-size: var(--sl-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.visual .controles span {
+  min-width: 4.5rem;
+  color: var(--sl-color-gray-3);
+  text-align: center;
+}
+.visual button {
+  min-width: 6.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: 2rem;
+  background: var(--sl-color-black);
+  color: var(--sl-color-white);
+  font: inherit;
+  cursor: pointer;
+}
+.visual button:hover:not(:disabled) {
+  border-color: var(--destaque);
+}
+.visual button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.visual text {
+  fill: var(--sl-color-white);
+  font: 400 15px var(--__sl-font-mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.visual :is(.v-indice, .v-marca, .v-peso, .v-rotulo) {
+  font-size: 13px;
+}
+.visual :is(.v-indice, .v-rotulo) {
+  fill: var(--sl-color-gray-3);
+}
+.visual .v-rotulo {
+  text-anchor: end;
+}
+.visual .v-marca {
+  font-weight: 700;
+}
+.visual :is(rect, circle) {
+  fill: var(--sl-color-black);
+  stroke: var(--sl-color-gray-4);
+  stroke-width: 1.5;
+}
+.visual .v-linha path {
+  fill: none;
+  stroke: var(--sl-color-gray-4);
+  stroke-width: 1.5;
+}
+.visual .v-linha .v-ponta {
+  fill: var(--sl-color-gray-4);
+  stroke: none;
+}
+.visual .v-ativo > :is(rect, circle) {
+  fill: var(--destaque);
+  stroke: var(--destaque);
+}
+.visual .v-ativo > text {
+  fill: var(--sl-color-text-invert);
+  font-weight: 700;
+}
+.visual .v-linha.v-ativo path {
+  stroke: var(--destaque);
+  stroke-width: 3.5;
+}
+.visual .v-linha.v-ativo .v-ponta {
+  fill: var(--destaque);
+}
+.visual .v-feito > :is(rect, circle) {
+  fill: color-mix(in oklab, var(--destaque) 20%, var(--sl-color-black));
+  stroke: var(--destaque);
+}
+.visual .v-linha.v-feito path {
+  stroke: var(--destaque);
+  stroke-width: 2.5;
+}
+.visual .v-linha.v-feito .v-ponta {
+  fill: var(--destaque);
+}
+.visual .v-fora > :is(rect, circle) {
+  fill: transparent;
+  stroke-dasharray: 3 3;
+}
+.visual .v-fora > text {
+  fill: var(--sl-color-gray-3);
+}
+.visual .v-linha.v-fora path:first-child {
+  stroke-dasharray: 3 4;
+}
+.visual .v-parede {
+  fill: var(--sl-color-gray-4);
+  stroke: none;
+}
+.visual .v-corte {
+  fill: none;
+  stroke: var(--sl-color-white);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+@media (width < 30rem) {
+  .visual .controles {
+    gap: 0.25rem;
+  }
+  .visual button {
+    min-width: 0;
+  }
+}
+
+/* Treino, calculadora e filtro */
+.treino {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.calculadora,
+.filtro {
+  display: block;
+  margin-block: 1.25rem 1.75rem;
+}
+.calculadora form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.calculadora label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.calculadora input,
+.filtro input {
+  width: 8rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: 0.3rem;
+  background: var(--sl-color-black);
+  color: var(--sl-color-white);
+  font: 400 1rem var(--__sl-font-mono);
+}
+.filtro input {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  font-family: inherit;
+}
+.calculadora ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 0 1.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.calculadora li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--sl-color-gray-5);
+  font-size: var(--sl-text-sm);
+}
+.calculadora li b {
+  color: var(--sl-color-white);
+}
+.calculadora li[data-v="passa"] span {
+  color: var(--destaque);
+  font-weight: 700;
+}
+.calculadora li[data-v="estoura"] {
+  opacity: 0.62;
+}
+.calculadora li[data-v="estoura"] b {
+  text-decoration: line-through;
+}
+:is(.calculadora, .filtro) p {
+  min-height: 1.5em;
+  margin: 0.35rem 0 0;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
+[hidden] {
+  display: none !important;
+}
+
+/* Início */
+.indice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.indice h2 {
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--sl-color-accent);
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-h3);
+  line-height: 1.4;
+}
+.indice ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.indice li {
+  border-bottom: 1px solid var(--sl-color-gray-5);
+}
+.indice a {
+  display: block;
+  padding: 0.55rem 0;
+  color: var(--sl-color-white);
+  font-weight: 700;
+  text-decoration: none;
+}
+.indice a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
