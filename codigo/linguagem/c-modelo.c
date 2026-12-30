@@ -1,4 +1,4 @@
-// & e *
+// Endereço e conteúdo: & e *
 // custo: O(1)
 // uso: Lembrar o que cada símbolo faz.
 #include "../base.h"

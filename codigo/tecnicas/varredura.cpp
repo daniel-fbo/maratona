@@ -1,5 +1,5 @@
 // Varredura: área da união de retângulos
-// custo: O(n² ) simples, O(n log n) com segment tree
+// custo: O(n²) simples, O(n log n) com segment tree
 // uso: Molde de ordenar eventos e manter o que está ativo.
 #include "../base.h"
 
