@@ -28,6 +28,23 @@ description: Entrada, tipos, funções e recursão em C++, com as armadilhas que
 | Raiz inteira | `(int)sqrt(n)` | Ajuste com `while` depois do `sqrt` |
 | Comparar `double` | `a == b` | `fabs(a - b) < 1e-9` |
 
+## Includes
+
+`<bits/stdc++.h>` traz tudo no GCC. Se o juiz não aceitar (MSVC, alguns Clang), use estes:
+
+| Include | Traz |
+| --- | --- |
+| `<iostream>`, `<iomanip>`, `<sstream>` | `cin`, `cout`; `setprecision`; `stringstream` |
+| `<vector>`, `<string>`, `<array>`, `<deque>` | Os contêineres com índice |
+| `<algorithm>` | `sort`, `lower_bound`, `reverse`, `unique`, `max` |
+| `<numeric>` | `accumulate`, `iota`, `gcd`, `lcm` |
+| `<queue>`, `<stack>` | `queue`, `priority_queue`, `stack` |
+| `<set>`, `<map>` | Também `multiset` e `multimap` |
+| `<unordered_set>`, `<unordered_map>` | As versões com hash |
+| `<cmath>`, `<climits>` | `sqrt`, `acos`; `INT_MAX`, `LLONG_MAX` |
+| `<bitset>`, `<functional>`, `<tuple>` | `bitset`; `greater`, `function`; `tuple`, `tie` |
+| `<random>`, `<chrono>` | `mt19937_64` e o relógio para a semente |
+
 ## Controle e funções
 
 <codigo id="linguagem/fluxo" fechado />
