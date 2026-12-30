@@ -1,0 +1,59 @@
+---
+// Passo a passo de um algoritmo. Os quadros são gerados no build.
+import { visuais } from "../visual/passos";
+
+interface Props {
+  nome: string;
+}
+const { nome } = Astro.props;
+if (!visuais[nome]) throw new Error(`Não há a visualização "${nome}"`);
+const quadros = visuais[nome]();
+---
+
+<passo-a-passo class="visual not-content" data-pagefind-ignore>
+  <div class="quadros" aria-live="polite">
+    {quadros.map(({ svg, texto }, i) => (
+      <figure class:list={[{ atual: i === 0 }]}>
+        <div class="desenho" set:html={svg} />
+        <figcaption>{texto}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="controles">
+    <button type="button" data-passo="-1">
+      Anterior
+    </button>
+    <span>1 de {quadros.length}</span>
+    <button type="button" data-passo="1">
+      Próximo
+    </button>
+  </div>
+</passo-a-passo>
+
+<script>
+  class PassoAPasso extends HTMLElement {
+    connectedCallback() {
+      const quadros = [...this.querySelectorAll("figure")];
+      const conta = this.querySelector(".controles span")!;
+      const botoes = [...this.querySelectorAll("button")];
+      let atual = 0;
+      const vai = (i: number) => {
+        atual = Math.max(0, Math.min(quadros.length - 1, i));
+        quadros.forEach((q, j) => q.classList.toggle("atual", j === atual));
+        conta.textContent = `${atual + 1} de ${quadros.length}`;
+        botoes[0].disabled = atual === 0;
+        botoes[1].disabled = atual === quadros.length - 1;
+      };
+      for (const b of botoes)
+        b.addEventListener("click", () => vai(atual + Number(b.dataset.passo)));
+      this.addEventListener("keydown", (e) => {
+        const passo = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        if (!passo) return;
+        e.preventDefault();
+        vai(atual + passo);
+      });
+      vai(0);
+    }
+  }
+  customElements.define("passo-a-passo", PassoAPasso);
+</script>
