@@ -112,8 +112,8 @@ header.header {
 .cabecalho > .header {
   height: var(--linha);
 }
-/* Marca um pouco acima do meio, inteira na primeira faixa do céu. */
-.cabecalho .title-wrapper {
+/* Marca e botões um pouco acima do meio, inteiros na primeira faixa do céu. */
+.cabecalho :is(.title-wrapper, .right-group) {
   position: relative;
   top: -0.35rem;
 }
