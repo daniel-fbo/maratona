@@ -1,0 +1,21 @@
+---
+// Início: as páginas de cada categoria, na ordem do menu.
+import { indice } from "../colecao";
+
+const categorias = await indice();
+---
+
+<div class="indice not-content">
+  {categorias.map(({ nome, paginas }) => (
+    <section>
+      <h2>{nome}</h2>
+      <ul>
+        {paginas.map(({ url, titulo }) => (
+          <li>
+            <a href={url}>{titulo}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

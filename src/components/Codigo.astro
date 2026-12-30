@@ -1,0 +1,65 @@
+---
+// Um código de codigo/: ficha (custo, uso, cuidado) e o trecho testado.
+import { Code } from "@astrojs/starlight/components";
+import { ancora, codigos, enderecos } from "../colecao";
+
+interface Props {
+  id: string;
+  fechado?: boolean;
+}
+const { id, fechado = false } = Astro.props;
+const codigo = codigos.get(id);
+if (!codigo) throw new Error(`Não há codigo/${id}`);
+const urls = await enderecos();
+const usa = codigo.usa.map((u) => ({
+  titulo: codigos.get(u)?.titulo ?? u,
+  url: urls.get(u),
+}));
+const repo = "https://github.com/daniel-fbo/maratona/blob/main/codigo/";
+---
+
+<div class="codigo not-content">
+  <h3 id={ancora(id)}>{codigo.titulo}</h3>
+  <dl>
+    <div>
+      <dt>Custo</dt>
+      <dd class="custo">{codigo.custo}</dd>
+    </div>
+    <div>
+      <dt>Quando</dt>
+      <dd>{codigo.uso}</dd>
+    </div>
+    {codigo.cuidado && (
+      <div>
+        <dt>Cuidado</dt>
+        <dd>{codigo.cuidado}</dd>
+      </div>
+    )}
+    {usa.length > 0 && (
+      <div>
+        <dt>Junto com</dt>
+        <dd>
+          {usa.map(({ titulo, url }, i) => (
+            <Fragment>
+              {i > 0 && ", "}
+              {url ? <a href={url}>{titulo}</a> : titulo}
+            </Fragment>
+          ))}
+        </dd>
+      </div>
+    )}
+  </dl>
+  {fechado ? (
+    <details>
+      <summary>
+        Ver o código ({codigo.trecho.split("\n").length} linhas)
+      </summary>
+      <Code code={codigo.trecho} lang={codigo.linguagem} />
+    </details>
+  ) : (
+    <Code code={codigo.trecho} lang={codigo.linguagem} />
+  )}
+  <a class="fonte" href={repo + codigo.caminho} data-pagefind-ignore>
+    arquivo com o teste
+  </a>
+</div>

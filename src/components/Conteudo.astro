@@ -1,0 +1,48 @@
+---
+// Troca as marcas das páginas em Markdown pelos componentes:
+//   <codigo id="grafos/dijkstra" />   <codigo id="..." fechado />
+//   <visual nome="dijkstra" />        <treino cses="1671 1195" />
+//   <calculadora />   <filtro />        <indice />
+import Padrao from "@astrojs/starlight/components/MarkdownContent.astro";
+import Calculadora from "./Calculadora.astro";
+import Codigo from "./Codigo.astro";
+import Filtro from "./Filtro.astro";
+import Indice from "./Indice.astro";
+import Treino from "./Treino.astro";
+import Visual from "./Visual.astro";
+
+const html = (await Astro.slots.render("default"))
+  // Código curto não quebra no meio: sem isso, `-D` vira "-" e "D" em duas linhas.
+  .replace(
+    /<code( dir="[a-z]+")?>((?:[^<&]|&[#\w]+;){1,18})<\/code>/g,
+    '<code$1 class="curto">$2</code>',
+  );
+const marca =
+  /<(codigo|visual|treino|calculadora|filtro|indice)((?: [^<>]*?)?) ?\/?>/;
+const partes = html.split(new RegExp(marca, "g"));
+const blocos = Array.from({ length: Math.ceil(partes.length / 3) }, (_, i) => ({
+  html: partes[3 * i],
+  nome: partes[3 * i + 1],
+  props: Object.fromEntries(
+    [...(partes[3 * i + 2] ?? "").matchAll(/(\w+)(?:="([^"]*)")?/g)].map(
+      ([, chave, valor]) => [chave, valor ?? true],
+    ),
+  ) as Record<string, string>,
+}));
+---
+
+<Padrao>
+  {blocos.map(({ html, nome, props }) => (
+    <Fragment>
+      <Fragment set:html={html} />
+      {nome === "codigo" && (
+        <Codigo id={props.id} fechado={Boolean(props.fechado)} />
+      )}
+      {nome === "visual" && <Visual nome={props.nome} />}
+      {nome === "treino" && <Treino cses={props.cses} />}
+      {nome === "calculadora" && <Calculadora />}
+      {nome === "filtro" && <Filtro />}
+      {nome === "indice" && <Indice />}
+    </Fragment>
+  ))}
+</Padrao>

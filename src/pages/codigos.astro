@@ -1,0 +1,65 @@
+---
+// Todos os códigos do site, com custo e link para a página de cada um.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Filtro from "../components/Filtro.astro";
+import { ancora, codigos, indice } from "../colecao";
+
+const categorias = (await indice()).map((c) => ({
+  ...c,
+  linhas: c.paginas.flatMap((p) =>
+    p.codigos.map((id) => ({
+      ...codigos.get(id)!,
+      url: `${p.url}#${ancora(id)}`,
+    })),
+  ),
+}));
+const headings = categorias.map(({ id, nome }) => ({
+  depth: 2,
+  slug: id,
+  text: nome,
+}));
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Todos os códigos",
+    description: "Lista de todos os códigos, com custo e quando usar.",
+    editUrl: false,
+    prev: false,
+    next: false,
+  }}
+  headings={headings}
+>
+  <p>
+    Os {codigos.size} códigos do site. Todos os de C e C++ são compilados e
+    testados a cada publicação, a maioria contra uma força bruta.
+  </p>
+  <Filtro />
+  {categorias.map(({ id, nome, linhas }) => (
+    <Fragment>
+      <div class="sl-heading-wrapper level-h2">
+        <h2 id={id}>{nome}</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Custo</th>
+            <th>Quando</th>
+          </tr>
+        </thead>
+        <tbody>
+          {linhas.map((l) => (
+            <tr>
+              <td>
+                <a href={l.url}>{l.titulo}</a>
+              </td>
+              <td>{l.custo}</td>
+              <td>{l.uso}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Fragment>
+  ))}
+</StarlightPage>

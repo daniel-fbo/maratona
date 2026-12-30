@@ -1,0 +1,23 @@
+---
+// Questões do CSES para treinar a página, da mais direta para a mais difícil.
+import nomes from "../dados/cses.json";
+
+interface Props {
+  cses: string;
+}
+const questoes = Astro.props.cses.split(" ").map((id) => {
+  const nome = (nomes as Record<string, string>)[id];
+  if (!nome) throw new Error(`Não há a questão ${id} em src/dados/cses.json`);
+  return { id, nome };
+});
+---
+
+<ul class="treino not-content">
+  {questoes.map(({ id, nome }) => (
+    <li>
+      <a href={`https://cses.fi/problemset/task/${id}`} lang="en">
+        {nome}
+      </a>
+    </li>
+  ))}
+</ul>
