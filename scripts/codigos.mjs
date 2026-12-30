@@ -19,7 +19,8 @@ const avisos = ["-Wall", "-Wextra", "-Wno-unused-parameter"];
 const sanitizers = ["-fsanitize=address,undefined", "-fno-sanitize-recover"];
 const flags = {
   cpp: ["-std=c++17", "-O1", "-g", "-D_GLIBCXX_ASSERTIONS"],
-  c: ["-std=gnu11", "-O1", "-g"],
+  // O Ubuntu avisa quando se ignora o retorno do scanf; em competição é normal.
+  c: ["-std=gnu11", "-O1", "-g", "-Wno-unused-result"],
 };
 const LIMITE = 20_000;
 
