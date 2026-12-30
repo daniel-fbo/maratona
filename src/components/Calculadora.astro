@@ -1,0 +1,59 @@
+---
+// n e tempo limite: o que passa, o que fica no limite e o que estoura.
+import { complexidades } from "../limites";
+---
+
+<calculadora-limites class="calculadora not-content">
+  <form>
+    <label>
+      n até
+      <input name="n" value="2e5" inputmode="text" autocomplete="off" />
+    </label>
+    <label>
+      Tempo (s)
+      <input name="s" type="number" value="2" min="0.1" max="60" step="any" />
+    </label>
+  </form>
+  <ul>
+    {complexidades.map(({ nome }) => (
+      <li>
+        <b>{nome}</b>
+        <span></span>
+      </li>
+    ))}
+  </ul>
+  <p role="status"></p>
+</calculadora-limites>
+
+<script>
+  import { complexidades, lerNumero, veredito } from "../limites";
+
+  class CalculadoraLimites extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector("form")!;
+      const aviso = this.querySelector("p")!;
+      const itens = [...this.querySelectorAll("li")];
+      const atualiza = () => {
+        const n = lerNumero(
+          (form.elements.namedItem("n") as HTMLInputElement).value,
+        );
+        const s = Number(
+          (form.elements.namedItem("s") as HTMLInputElement).value,
+        );
+        const ok = n >= 1 && s > 0;
+        aviso.textContent = ok ? "" : "Escreva n como 200000, 2e5 ou 10^5.";
+        itens.forEach((li, i) => {
+          const ops = complexidades[i].conta(n);
+          const v = ok ? veredito(ops, s) : "";
+          li.dataset.v = v;
+          li.querySelector("span")!.textContent = v;
+          li.title = ok ? `${ops.toExponential(1)} operações` : "";
+        });
+      };
+      form.addEventListener("input", atualiza);
+      form.addEventListener("submit", (e) => e.preventDefault());
+      atualiza();
+    }
+  }
+  customElements.define("calculadora-limites", CalculadoraLimites);
+</script>
