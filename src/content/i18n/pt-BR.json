@@ -1,0 +1,9 @@
+{
+  "pagefind.clear_search": "Limpar",
+  "pagefind.load_more": "Mostrar mais",
+  "pagefind.search_label": "Buscar nas anotações",
+  "pagefind.zero_results": "Nada encontrado para [SEARCH_TERM]",
+  "pagefind.many_results": "[COUNT] resultados para [SEARCH_TERM]",
+  "pagefind.one_result": "[COUNT] resultado para [SEARCH_TERM]",
+  "pagefind.searching": "Buscando [SEARCH_TERM]..."
+}
