@@ -1,0 +1,52 @@
+---
+// Filtra as linhas de todas as tabelas da página enquanto se digita.
+---
+
+<filtro-tabelas class="filtro not-content">
+  <label>
+    Filtrar
+    <input
+      type="search"
+      placeholder="menor, intervalo, caminho, soma..."
+      autocomplete="off"
+    />
+  </label>
+  <p role="status"></p>
+</filtro-tabelas>
+
+<script>
+  import { filtra, simples } from "../filtro";
+
+  class FiltroTabelas extends HTMLElement {
+    connectedCallback() {
+      const campo = this.querySelector("input")!;
+      const aviso = this.querySelector("p")!;
+      const conteudo = this.closest(".sl-markdown-content")!;
+      const linhas = [...conteudo.querySelectorAll<HTMLElement>("tbody tr")];
+      const textos = linhas.map((tr) => simples(tr.textContent ?? ""));
+      const tabelas = [...conteudo.querySelectorAll("table")];
+      const titulo = (tabela: Element) => {
+        let e = tabela.previousElementSibling;
+        while (e && !e.matches("table, .sl-heading-wrapper"))
+          e = e.previousElementSibling;
+        return e?.matches("table") ? null : (e as HTMLElement | null);
+      };
+      campo.addEventListener("input", () => {
+        const { passa, completo, vazio } = filtra(textos, campo.value);
+        linhas.forEach((tr, i) => (tr.hidden = !passa[i]));
+        for (const tabela of tabelas) {
+          tabela.hidden = !tabela.querySelector("tbody tr:not([hidden])");
+          const h = titulo(tabela);
+          if (h) h.hidden = tabela.hidden;
+        }
+        const n = passa.filter(Boolean).length;
+        aviso.textContent = vazio
+          ? ""
+          : !n
+            ? "Nada com esses termos. Tente uma palavra só."
+            : `${n} ${n === 1 ? "linha" : "linhas"}${completo ? "" : ", as mais próximas do que você digitou"}`;
+      });
+    }
+  }
+  customElements.define("filtro-tabelas", FiltroTabelas);
+</script>
