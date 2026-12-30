@@ -112,6 +112,11 @@ header.header {
 .cabecalho > .header {
   height: var(--linha);
 }
+/* Marca um pouco acima do meio, inteira na primeira faixa do céu. */
+.cabecalho .title-wrapper {
+  position: relative;
+  top: -0.35rem;
+}
 .marca {
   display: flex;
   align-items: center;
